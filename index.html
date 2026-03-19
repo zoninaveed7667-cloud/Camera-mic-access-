@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camera and Microphone Access</title>
+</head>
+<body>
+    <h1>Camera and Microphone Access Web App</h1>
+    <button id="start-btn">Start Access</button>
+    <video id="camera" width="640" height="480" autoplay></video>
+    <audio id="audio" controls></audio>
+
+    <script>
+        const startButton = document.getElementById('start-btn');
+        const video = document.getElementById('camera');
+        const audio = document.getElementById('audio');
+
+        startButton.addEventListener('click', async () => {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+                video.srcObject = stream;
+                audio.srcObject = stream;
+            } catch (error) {
+                console.error('Error accessing media devices.', error);
+            }
+        });
+    </script>
+</body>
+</html>
